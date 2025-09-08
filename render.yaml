@@ -1,0 +1,10 @@
+services:
+- type: web
+  name: erp-master
+  runtime: static
+  buildCommand: npm install --legacy-peer-deps; npm run build
+  staticPublishPath: out
+  pullRequestPreviewsEnabled: true     # optional
+  envVars:
+  - key: NODE_ENV
+    value: production
