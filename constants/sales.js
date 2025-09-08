@@ -9,16 +9,27 @@ export const Sales = [
 ];
 
 export const getDiscounts = () => {
-  const data = localStorage.getItem("discounts");
-  return data ? JSON.parse(data) : Discounts;
+  if (typeof window !== "undefined" && window.localStorage) {
+    const data = localStorage.getItem("discounts");
+    return data ? JSON.parse(data) : Discounts;
+  }
+  return Discounts;
 };
 export const setDiscounts = (discounts) => {
-  localStorage.setItem("discounts", JSON.stringify(discounts));
+  if (typeof window !== "undefined" && window.localStorage) {
+    localStorage.setItem("discounts", JSON.stringify(discounts));
+  }
 };
+
 export const getSales = () => {
-  const data = localStorage.getItem("sales");
-  return data ? JSON.parse(data) : Sales;
+  if (typeof window !== "undefined" && window.localStorage) {
+    const data = localStorage.getItem("sales");
+    return data ? JSON.parse(data) : Sales;
+  }
+  return Sales;
 };
 export const setSales = (sales) => {
-  localStorage.setItem("sales", JSON.stringify(sales));
+  if (typeof window !== "undefined" && window.localStorage) {
+    localStorage.setItem("sales", JSON.stringify(sales));
+  }
 };

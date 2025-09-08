@@ -14,25 +14,40 @@ export const Purchases = [
 ];
 
 export const getProducts = () => {
-  const data = localStorage.getItem("products");
-  return data ? JSON.parse(data) : Products;
+  if (typeof window !== "undefined" && window.localStorage) {
+    const data = localStorage.getItem("products");
+    return data ? JSON.parse(data) : Products;
+  }
+  return Products;
 };
 export const setProducts = (products) => {
-  localStorage.setItem("products", JSON.stringify(products));
+  if (typeof window !== "undefined" && window.localStorage) {
+    localStorage.setItem("products", JSON.stringify(products));
+  }
 };
 
 export const getCategories = () => {
-  const data = localStorage.getItem("categories");
-  return data ? JSON.parse(data) : Categories;
+  if (typeof window !== "undefined" && window.localStorage) {
+    const data = localStorage.getItem("categories");
+    return data ? JSON.parse(data) : Categories;
+  }
+  return Categories;
 };
 export const setCategories = (categories) => {
-  localStorage.setItem("categories", JSON.stringify(categories));
+  if (typeof window !== "undefined" && window.localStorage) {
+    localStorage.setItem("categories", JSON.stringify(categories));
+  }
 };
 
 export const getPurchases = () => {
-  const data = localStorage.getItem("purchases");
-  return data ? JSON.parse(data) : Purchases;
+  if (typeof window !== "undefined" && window.localStorage) {
+    const data = localStorage.getItem("purchases");
+    return data ? JSON.parse(data) : Purchases;
+  }
+  return Purchases;
 };
 export const setPurchases = (purchases) => {
-  localStorage.setItem("purchases", JSON.stringify(purchases));
+  if (typeof window !== "undefined" && window.localStorage) {
+    localStorage.setItem("purchases", JSON.stringify(purchases));
+  }
 };

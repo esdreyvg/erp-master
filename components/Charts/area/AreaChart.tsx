@@ -18,7 +18,7 @@ export default function MantenimientoGraficosTremor() {
   const [currentPage, setCurrentPage] = useState(1);
   
   useEffect(() => {
-    loadExcelDataFunc('/mantenimientos.xlsx').then((data) => setData(data));
+    loadExcelDataFunc('/mantenimientos.xlsx').then((data) => setData(data as Mantenimiento[]));
   }, []);
 
   // Procesar datos para el área
